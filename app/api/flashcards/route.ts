@@ -64,9 +64,20 @@ export async function PATCH(request: NextRequest) {
     const { cardId, quality } = reviewSchema.parse(body);
     if (DEMO_MODE) return NextResponse.json({ success: true });
 
-    const { getFlashcardById, updateFlashcardReview } = await import("@/lib/db/queries");
-    const card = await getFlashcardById(cardId);
-    if (!card) {
+    const { userId } = await auth();
+    if (!userId) {
+      return NextResponse.json(
+        { success: false, error: { code: "AUTH_REQUIRED", message: "Login required" } },
+        { status: 401 }
+      );
+    }
+
+    const { getUserByClerkId, getFlashcardById, updateFlashcardReview } = await import(
+      "@/lib/db/queries"
+    );
+    const [user, card] = await Promise.all([getUserByClerkId(userId), getFlashcardById(cardId)]);
+    // Same answer for "not yours" and "doesn't exist", so IDs can't be probed.
+    if (!user || !card || card.user_id !== user.id) {
       return NextResponse.json(
         { success: false, error: { code: "NOT_FOUND", message: "Card not found" } },
         { status: 404 }

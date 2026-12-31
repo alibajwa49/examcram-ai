@@ -10,6 +10,7 @@ import { BullshitMeter } from "./bullshit-meter";
 import { ReadinessGauge } from "./readiness-gauge";
 import { CramBot } from "./cram-bot";
 import { MindMap } from "./mind-map";
+import { SampleNotice } from "./sample-notice";
 import { VoicePlayer } from "./voice-player";
 import { ExportToolbar } from "./export-toolbar";
 import { ScrapedSection } from "@/components/scraper/scraped-panel";
@@ -49,6 +50,8 @@ interface ResultsTabsProps {
   extractedText?: string;
   contentHash?: string;
   plan?: string;
+  /** The breakdown is canned demo content, not made from an upload. */
+  isSample?: boolean;
 }
 
 const tabs = [
@@ -76,6 +79,7 @@ export function ResultsTabs({
   extractedText,
   contentHash,
   plan,
+  isSample = false,
 }: ResultsTabsProps) {
   const bullshitItems = breakdown.bullshit_meter?.items || [];
   const readiness = breakdown.readiness_score;
@@ -84,6 +88,8 @@ export function ResultsTabs({
     <RedlineProvider sessionId={sessionId}>
       <SourceViewerProvider pages={pages} filename={filename}>
         <div id="results-capture" className="space-y-6 animate-fade-in">
+          {isSample && <SampleNotice />}
+
           {/* Study pack header */}
           <div className="relative gradient-border rounded-2xl">
             <div className="rounded-2xl surface p-5 sm:p-7">
@@ -93,9 +99,9 @@ export function ResultsTabs({
                     <Sparkles className="w-6 h-6 text-primary" strokeWidth={2.5} />
                   </div>
                   <div className="min-w-0">
-                    <p className="eyebrow">Study pack</p>
+                    <p className="eyebrow">{isSample ? "Sample study pack" : "Study pack"}</p>
                     <h2 className="mt-1 text-xl sm:text-2xl font-bold tracking-tight truncate">
-                      {filename || "Your lecture"}
+                      {filename || (isSample ? "Example lecture" : "Your lecture")}
                     </h2>
                     {discipline && (
                       <p className="text-xs text-muted-foreground mt-1">
@@ -126,7 +132,9 @@ export function ResultsTabs({
 
               <div className="mt-5 pt-5 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs text-muted-foreground">
-                  Every point stays linked to the source material used to create it.
+                  {isSample
+                    ? "Sample content. The citations don't match your file."
+                    : "AI can make mistakes. Use the citations to check points against your source."}
                 </p>
                 <ExportToolbar
                   breakdown={breakdown}

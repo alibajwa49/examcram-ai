@@ -20,7 +20,7 @@ export function ScrapedSection({ questions, isLoading, isPaidUser = true }: Scra
           <Lock className="w-12 h-12 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Found Online</h3>
           <p className="text-gray-500 mb-6">
-            Real past exam questions from university databases and study communities.
+            Exam-related material from MIT OCW, Reddit and StudyLib.
           </p>
           <Button variant="gradient">Upgrade to Access</Button>
         </CardContent>
@@ -33,7 +33,7 @@ export function ScrapedSection({ questions, isLoading, isPaidUser = true }: Scra
       <Card>
         <CardContent className="py-12 text-center">
           <Loader2 className="w-8 h-8 text-purple-600 animate-spin mx-auto mb-4" />
-          <p className="text-gray-500">Searching for real past exam questions...</p>
+          <p className="text-gray-500">Searching for exam-related material...</p>
         </CardContent>
       </Card>
     );
@@ -46,7 +46,7 @@ export function ScrapedSection({ questions, isLoading, isPaidUser = true }: Scra
           <Globe className="w-12 h-12 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-gray-900 mb-2">No Results Found</h3>
           <p className="text-gray-500">
-            We couldn&apos;t find matching past exam questions online for this topic.
+            We couldn&apos;t find matching exam material online for this topic.
           </p>
         </CardContent>
       </Card>
@@ -57,7 +57,7 @@ export function ScrapedSection({ questions, isLoading, isPaidUser = true }: Scra
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold">Found Online ({questions.length})</h3>
-        <Badge variant="info">Real Past Questions</Badge>
+        <Badge variant="info">From the web</Badge>
       </div>
 
       {questions.map((q, i) => (

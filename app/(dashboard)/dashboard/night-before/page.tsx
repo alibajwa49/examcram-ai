@@ -27,6 +27,7 @@ function NightBeforeInner() {
   const searchParams = useSearchParams();
   const subjectId = searchParams.get("subject");
   const [output, setOutput] = useState<NightBeforeOutput | null>(null);
+  const [isSample, setIsSample] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -64,6 +65,7 @@ function NightBeforeInner() {
       const data = await res.json();
       if (!data.success)
         throw new Error(data.error?.message || "Night Before failed");
+      setIsSample(Boolean(data.sample));
       setOutput(data.data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
@@ -157,7 +159,7 @@ function NightBeforeInner() {
         </Card>
       )}
 
-      {output && <NightBeforeDisplay output={output} subjectName={subjectName} />}
+      {output && <NightBeforeDisplay output={output} subjectName={subjectName} isSample={isSample} />}
     </div>
   );
 }

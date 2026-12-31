@@ -24,7 +24,7 @@ const features = [
     icon: BookOpen,
     title: "Need to know",
     description:
-      "Strips the fluff. Every bullet source-cited with [p.XX] tags from your uploads.",
+      "Strips the fluff. Points carry [p.XX] tags so you can check them against your upload.",
   },
   {
     icon: Target,
@@ -47,7 +47,7 @@ const features = [
     icon: GraduationCap,
     title: "Practice questions",
     description:
-      "AI-generated exam-style questions plus real past questions scraped from MIT OCW, Reddit, StudyLib.",
+      "AI-generated exam-style questions, plus related material found on MIT OCW, Reddit and StudyLib.",
   },
   {
     icon: Moon,
@@ -63,9 +63,9 @@ const features = [
   },
   {
     icon: Eye,
-    title: "Source-verified",
+    title: "Easy to check",
     description:
-      "Every output citation-linked to the exact page of your upload.",
+      "Citations point to pages in your upload. Any that name a page that doesn't exist are removed.",
   },
   {
     icon: Lock,
@@ -122,7 +122,7 @@ const pricing = [
       "Unlimited uploads",
       "15 practice questions",
       "Night Before mode",
-      "Real past questions",
+      "Exam material found online",
       "Subject dashboard & history",
       "PDF/PNG export",
       "Voice-to-Cram",

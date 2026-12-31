@@ -32,6 +32,7 @@ export default function UploadPage() {
   const [classification, setClassification] = useState<ClassificationResult | null>(null);
 
   const [breakdown, setBreakdown] = useState<ExamBreakdown | null>(null);
+  const [isSample, setIsSample] = useState(false);
   const [practiceQuestions, setPracticeQuestions] = useState<PracticeQuestion[]>([]);
   const [scrapedQuestions, setScrapedQuestions] = useState<ScrapedQuestion[]>([]);
   const [isLoadingPractice, setIsLoadingPractice] = useState(false);
@@ -116,7 +117,11 @@ export default function UploadPage() {
       const classResult = classifyData.data as ClassificationResult;
       setClassification(classResult);
       setLoadingMessage(getLoadingMessage(classResult.category));
-      appendLog({ text: `Classified as ${classResult.discipline}`, tone: "success" });
+      appendLog(
+        classifyData.sample
+          ? { text: `Demo mode: preparing a sample guide`, tone: "info" }
+          : { text: `Classified as ${classResult.discipline}`, tone: "success" }
+      );
 
       setStage("processing");
       appendLog({ text: `Filtering examinable content`, tone: "info" });
@@ -137,8 +142,9 @@ export default function UploadPage() {
       const processData = await processRes.json();
       if (!processData.success) throw new Error(processData.error?.message || "Processing failed");
 
+      setIsSample(Boolean(processData.sample));
       setBreakdown(processData.data as ExamBreakdown);
-      appendLog({ text: `Study guide ready`, tone: "success" });
+      appendLog({ text: processData.sample ? `Sample guide ready` : `Study guide ready`, tone: "success" });
       setStage("done");
 
       fetchScrapedQuestions(classResult);
@@ -202,6 +208,7 @@ export default function UploadPage() {
     setExtractedText(null);
     setClassification(null);
     setBreakdown(null);
+    setIsSample(false);
     setPracticeQuestions([]);
     setScrapedQuestions([]);
     setLogs([]);
@@ -219,7 +226,9 @@ export default function UploadPage() {
           <div>
             <p className="eyebrow">
               {stage === "done"
-                ? "Study pack ready"
+                ? isSample
+                  ? "Sample, not your upload"
+                  : "Study pack ready"
                 : stage === "idle"
                 ? "New upload"
                 : "Building"}
@@ -227,7 +236,9 @@ export default function UploadPage() {
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               {stage === "done" && classification
-                ? getDisciplineLabel(classification.discipline)
+                ? isSample
+                  ? "Sample study pack"
+                  : getDisciplineLabel(classification.discipline)
                 : stage === "idle"
                 ? "Turn this lecture into a study pack"
                 : "Working on it"}
@@ -251,15 +262,15 @@ export default function UploadPage() {
         <div className="relative">
           <div className="text-center max-w-xl mx-auto mb-8">
             <p className="text-muted-foreground leading-relaxed">
-              We&apos;ll detect your discipline, strip the filler, and cite every fact
-              back to your source. Then build practice questions, flashcards and a
+              We&apos;ll detect your discipline, strip the filler, and add citations
+              so you can check the source. Then build practice questions, flashcards and a
               cheat sheet.
             </p>
           </div>
           <UploadZone onSubmit={handleSubmit} isProcessing={false} />
           <div className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span>Source-cited &middot; Hallucination-resistant &middot; Built for students</span>
+            <span>AI can make mistakes. Check important points against your source.</span>
           </div>
         </div>
       )}
@@ -306,6 +317,7 @@ export default function UploadPage() {
           discipline={classification?.discipline}
           extractedText={extractedText || undefined}
           contentHash={contentHash || undefined}
+          isSample={isSample}
         />
       )}
     </div>

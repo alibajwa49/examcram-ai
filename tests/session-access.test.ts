@@ -123,13 +123,17 @@ describe("using your own session to reach someone else's lecture", () => {
     const res = await processUpload(
       adaRequest({ contentHash: generateContentHash(BOB_TEXT) })
     );
-    expect((await res.json()).data.need_to_know).toEqual(["Ada point"]);
+    const body = await res.json();
+    expect(body.data.need_to_know).toEqual(["Ada point"]);
+    expect(body.sample).toBeUndefined();
   });
 });
 
 describe("pages", () => {
   it("shows results to the owner only", async () => {
-    expect(renderToStaticMarkup(await resultsPage("ada-session"))).toContain("ada.pdf");
+    const html = renderToStaticMarkup(await resultsPage("ada-session"));
+    expect(html).toContain("ada.pdf");
+    expect(html).not.toContain("Sample only");
     await expect(resultsPage("bob-session")).rejects.toThrow("NEXT_NOT_FOUND");
     mocks.clerkId = null;
     await expect(resultsPage("ada-session")).rejects.toThrow("NEXT_NOT_FOUND");

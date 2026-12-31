@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
 
     if (DEMO_MODE) {
       await new Promise((r) => setTimeout(r, 2000));
-      return NextResponse.json({ success: true, data: mockNightBefore, cached: false });
+      return NextResponse.json({ success: true, data: mockNightBefore, sample: true, cached: false });
     }
 
     const { userId } = await auth();

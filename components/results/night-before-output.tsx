@@ -5,14 +5,16 @@ import { Badge } from "@/components/ui/badge";
 import { Moon, Trophy, HelpCircle, FileText, AlertOctagon } from "lucide-react";
 import { ReadinessGauge } from "./readiness-gauge";
 import { ExportToolbar } from "./export-toolbar";
+import { SampleNotice } from "./sample-notice";
 import type { NightBeforeOutput, ExamBreakdown } from "@/types";
 
 interface NightBeforeDisplayProps {
   output: NightBeforeOutput;
   subjectName: string;
+  isSample?: boolean;
 }
 
-export function NightBeforeDisplay({ output, subjectName }: NightBeforeDisplayProps) {
+export function NightBeforeDisplay({ output, subjectName, isSample = false }: NightBeforeDisplayProps) {
   const asBreakdown: ExamBreakdown = {
     need_to_know: output.top_concepts.map((c) => `${c.rank}. ${c.concept}`),
     how_to_answer: output.likely_questions.map((q) => `${q.question} → ${q.answer_framework}`),
@@ -23,6 +25,7 @@ export function NightBeforeDisplay({ output, subjectName }: NightBeforeDisplayPr
 
   return (
     <div id="night-capture" className="space-y-6 max-w-3xl mx-auto">
+      {isSample && <SampleNotice />}
       <div className="bg-card border-2 border-primary rounded-md p-6 shadow-brutal text-center space-y-3">
         <div className="w-14 h-14 rounded-sm bg-primary border border-border flex items-center justify-center mx-auto shadow-brutal-sm">
           <Moon className="w-7 h-7 text-primary-foreground" strokeWidth={2.5} />

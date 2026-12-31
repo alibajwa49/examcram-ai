@@ -8,7 +8,6 @@ import {
   DEMO_MODE,
   mockBreakdown,
   mockPracticeQuestions,
-  mockScrapedQuestions,
 } from "@/lib/mock-data";
 import { getOwnSession } from "@/lib/session-access";
 import type {
@@ -34,8 +33,9 @@ export default async function SessionResultsPage({ params }: PageProps) {
         filename="Demo Session"
         breakdown={mockBreakdown as ExamBreakdown}
         practice={mockPracticeQuestions as PracticeQuestion[]}
-        scraped={mockScrapedQuestions as ScrapedQuestion[]}
+        scraped={[]}
         plan="free"
+        isSample
       />
     );
   }
@@ -98,6 +98,7 @@ function SessionResultsView({
   practice,
   scraped,
   plan,
+  isSample,
 }: {
   sessionId: string;
   filename: string;
@@ -105,6 +106,7 @@ function SessionResultsView({
   practice: PracticeQuestion[];
   scraped: ScrapedQuestion[];
   plan: Plan;
+  isSample?: boolean;
 }) {
   return (
     <div className="max-w-5xl mx-auto">
@@ -116,7 +118,7 @@ function SessionResultsView({
             </Button>
           </Link>
           <div>
-            <p className="eyebrow">Study pack</p>
+            <p className="eyebrow">{isSample ? "Sample study pack" : "Study pack"}</p>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight truncate max-w-[60vw]">
               {filename}
             </h1>
@@ -130,6 +132,7 @@ function SessionResultsView({
         practice={practice}
         scraped={scraped}
         plan={plan}
+        isSample={isSample}
       />
     </div>
   );

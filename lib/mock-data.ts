@@ -2,7 +2,6 @@ import type {
   ClassificationResult,
   ExamBreakdown,
   PracticeQuestion,
-  ScrapedQuestion,
   NightBeforeOutput,
 } from "@/types";
 
@@ -150,37 +149,6 @@ export const mockPracticeQuestions: PracticeQuestion[] = [
     ],
     likelihood: "likely",
     source: "ai",
-  },
-];
-
-export const mockScrapedQuestions: ScrapedQuestion[] = [
-  {
-    text: "Suppose you have an array of n elements. You want to find the maximum element. Prove that any comparison-based algorithm requires at least n-1 comparisons in the worst case.",
-    source_url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_final/",
-    source_name: "MIT OCW — 6.006 Introduction to Algorithms, Final Exam 2020",
-    type: "proof",
-    scraped_at: new Date().toISOString(),
-  },
-  {
-    text: "You are given a binary search tree with n nodes. Describe an algorithm to find the kth smallest element in O(h) time, where h is the height of the tree. What modification to the BST structure allows O(h) time?",
-    source_url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_quiz2/",
-    source_name: "MIT OCW — 6.006 Quiz 2, 2020",
-    type: "design",
-    scraped_at: new Date().toISOString(),
-  },
-  {
-    text: "Consider Dijkstra's algorithm run on a graph with some negative edge weights. Give a small example (4-5 vertices) where Dijkstra's produces an incorrect result. Explain why Bellman-Ford handles this correctly.",
-    source_url: "https://www.reddit.com/r/compsci/comments/example/dijkstras_exam_question",
-    source_name: "Reddit r/compsci — Past Exam Discussion",
-    type: "short_answer",
-    scraped_at: new Date().toISOString(),
-  },
-  {
-    text: "Implement a function that determines if a given string of parentheses is balanced. Your solution should run in O(n) time. Trace through your algorithm on the input '(()(()))'.",
-    source_url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
-    source_name: "MIT OCW — 6.006 Problem Set 3",
-    type: "implementation",
-    scraped_at: new Date().toISOString(),
   },
 ];
 

@@ -15,6 +15,7 @@ interface ResultsClientProps {
   practice: PracticeQuestion[];
   scraped: ScrapedQuestion[];
   plan?: Plan;
+  isSample?: boolean;
 }
 
 export function ResultsClient({
@@ -24,6 +25,7 @@ export function ResultsClient({
   practice,
   scraped,
   plan,
+  isSample,
 }: ResultsClientProps) {
   return (
     <ResultsTabs
@@ -36,6 +38,7 @@ export function ResultsClient({
       sessionId={sessionId}
       filename={filename}
       plan={plan}
+      isSample={isSample}
     />
   );
 }

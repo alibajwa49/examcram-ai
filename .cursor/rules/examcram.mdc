@@ -1,0 +1,60 @@
+---
+description: ExamCram AI project conventions
+globs: "**/*.{ts,tsx}"
+---
+
+# ExamCram AI — Cursor Project Rules
+
+## Project
+Universal university/college exam prep SaaS. Next.js 14 App Router + Tailwind + Supabase + Clerk + Stripe + Anthropic Claude (primary) + OpenAI (fallback/Whisper).
+
+## Key Conventions
+- API routes in `/app/api/[name]/route.ts`
+- DB queries only in `/lib/db/` — never query Supabase directly in components
+- AI prompts in `/lib/ai/prompts/[discipline].ts` — one file per discipline (+ bullshit-meter, classify, night-before)
+- Scraper modules in `/lib/scraper/[source].ts` with a shared `orchestrator.ts`
+- Zod for all input validation at API boundaries
+- Prefer React Server Components; mark `"use client"` only when you need state, effects, or browser APIs
+- Dynamic import heavy deps (`mermaid`, `jspdf`, `html2canvas`, `pdf-parse`, `mammoth`, `jszip`) to keep bundles lean
+
+## AI Pipeline
+1. Upload → `/api/upload` or `/api/upload/youtube` (extract/transcribe/OCR, create session, store content_hash)
+2. Classify → `/api/classify` (discipline + `isRubric`/`rubricWeights` + `promptSet`)
+3. Process → `/api/process` (runs `processContentFull` — exam breakdown + bullshit meter + readiness score in parallel, cached by content_hash+section)
+4. Practice → `/api/practice` (count clamped by plan tier)
+5. Scrape → `/api/scrape-questions` (real scrapers first, AI fallback)
+6. Night Before → `/api/night-before` (aggregates session texts across a subject)
+7. Mind map → `/api/mindmap` (Claude-generated Mermaid)
+8. Flashcards → `/api/flashcards` (SM-2 spaced repetition, Anki TSV export)
+9. Share → `/api/share` (Student/Pro only — short slugs, `/s/[slug]` reader)
+
+## Midnight Scholar UX
+- Dark-only brutalist theme. Palette driven by `app/globals.css` CSS variables
+- Fonts: Geist/Inter Sans (body), JetBrains Mono (citations/metadata), Playfair Display (law headings)
+- Brutal shadows: `shadow-brutal`, `shadow-brutal-sm`, `shadow-brutal-accent`
+- Discipline accents via `lib/discipline-theme.ts` and `border-accent-*` / `bg-stem-grid` utilities
+- Citations: every AI-generated bullet ends with `[p.N]` or `[MM:SS]`; render via `<CitationChip>` and open in the PiP `SourceViewer`
+- Redline UX: clicking a list bullet in `<RedlineItem>` toggles line-through (persisted per-session in localStorage) with `navigator.vibrate(15)` haptic
+- Readiness gauge: animated SVG + odometer (`<ReadinessGauge>`), always shown above tabs
+- Cram-Bot: `<CramBot>` pops recall cards every ~90s using `key_terms` with HIGH/MEDIUM priority
+
+## Tier Enforcement
+Centralize in `lib/tiers.ts`. Every sensitive API route (`practice`, `night-before`, `share`, `flashcards/export`) must resolve `getUserPlan(userId)` then `getLimitsForPlan(plan)` server-side. Never trust the client.
+
+## Citations Are Mandatory
+All discipline exam prompts in `/lib/ai/prompts/exam-*.ts` require `[p.XX]` or `[MM:SS]` on every bullet. `KeyTerm` and `KeyCase` must carry a `sourceCitation` object. The `parseCitation` helper in `lib/discipline-theme.ts` is the canonical parser.
+
+## Burner Mode
+When `burnerMode=true` on upload, create the session with `burner_mode=true`, skip history, and call `DELETE /api/sessions/[id]` (which runs `deleteBurnerSession`) on unload via `navigator.sendBeacon`. `getUserSessions` filters burner sessions out of history.
+
+## Error Handling
+All API routes return `{ success: boolean, data?, error?: { code, message } }`. Log to Sentry via `lib/analytics.ts#reportError`. Scraper failures degrade to AI-only.
+
+## Testing
+Vitest. `tests/*.test.ts`. At minimum keep tests green for `lib/spaced-repetition.ts` and `lib/discipline-theme.ts` (parseCitation + SM-2).
+
+## Do / Don't
+- DO dynamic-import AI/scraper/media libs inside route handlers
+- DO keep Anthropic as primary; only fall back to OpenAI for Whisper or when Claude fails
+- DON'T re-introduce gradient backgrounds or light-mode themes
+- DON'T render untrusted HTML except Mermaid SVG (which is generated server-side from Claude output)

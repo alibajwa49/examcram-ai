@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark academic base */
+    --background: 230 18% 6%;
+    --foreground: 0 0% 98%;
+
+    /* Surfaces (layered depth) */
+    --card: 228 16% 8%;
+    --card-elevated: 226 14% 11%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 14% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Single restrained brand accent */
+    --primary: 258 62% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary surfaces */
+    --secondary: 226 14% 13%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 226 14% 13%;
+    --muted-foreground: 226 8% 67%;
+
+    --accent: 258 62% 64%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders & inputs */
+    --border: 226 13% 18%;
+    --border-strong: 226 13% 24%;
+    --input: 226 14% 13%;
+    --ring: 258 62% 64%;
+
+    /* Premium softer radius */
+    --radius: 0.75rem;
+
+    /* Gradient stops (used by .text-gradient etc.) */
+    --grad-1: 258 62% 64%; /* muted violet */
+    --grad-2: 232 44% 56%; /* slate indigo */
+    --grad-3: 202 35% 54%; /* desaturated blue */
+    --grad-4: 42 62% 62%;  /* academic gold */
+
+    /* Discipline accents (refined) */
+    --accent-law: 0 84% 65%;
+    --accent-stem: 217 91% 65%;
+    --accent-medicine: 347 77% 65%;
+    --accent-business: 220 9% 56%;
+    --accent-humanities: 38 92% 60%;
+    --accent-health: 347 77% 65%;
+    --accent-cs: 217 91% 65%;
+    --accent-other: 263 85% 67%;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "ss02";
+    font-variation-settings: "opsz" 32;
+    background-image:
+      radial-gradient(900px 500px at 20% -10%, hsl(var(--primary) / 0.055), transparent 62%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(228 18% 5%));
+    background-attachment: fixed;
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.4);
+    color: hsl(var(--foreground));
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-strong));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.6);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+
+  /* Focus visible polish */
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  /* === Premium surface utilities === */
+
+  .surface {
+    background:
+      linear-gradient(180deg, hsl(var(--card-elevated) / 0.86) 0%, hsl(var(--card)) 100%);
+    border: 1px solid hsl(var(--border));
+  }
+  .surface-strong {
+    background:
+      linear-gradient(180deg, hsl(var(--card-elevated)) 0%, hsl(var(--card)) 100%);
+    border: 1px solid hsl(var(--border-strong));
+  }
+  .surface-glass {
+    background: hsl(var(--background) / 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Glow ring for primary highlights */
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.38),
+      0 0 18px hsl(var(--primary) / 0.12);
+  }
+
+  /* Premium drop shadow tiers */
+  .shadow-soft {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 10px 28px -20px rgba(0, 0, 0, 0.7);
+  }
+  .shadow-soft-lg {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 22px 60px -34px rgba(0, 0, 0, 0.85);
+  }
+  .shadow-glow {
+    box-shadow:
+      0 14px 42px -28px hsl(var(--primary) / 0.45),
+      0 0 0 1px hsl(var(--primary) / 0.22);
+  }
+
+  /* Backwards-compatible "brutal" shadows -> remapped to soft elegant shadows */
+  .shadow-brutal {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 18px 40px -28px rgba(0, 0, 0, 0.8);
+  }
+  .shadow-brutal-sm {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 8px 24px -18px rgba(0, 0, 0, 0.75);
+  }
+  .shadow-brutal-accent {
+    box-shadow:
+      0 12px 36px -26px hsl(var(--primary) / 0.45),
+      0 0 0 1px hsl(var(--primary) / 0.24);
+  }
+
+  /* Gradients */
+  .bg-gradient-primary {
+    background-image:
+      linear-gradient(180deg, hsl(var(--primary)) 0%, hsl(var(--grad-2)) 100%);
+  }
+  .bg-gradient-aurora {
+    background-image:
+      linear-gradient(120deg, hsl(var(--grad-1)) 0%, hsl(var(--grad-2)) 100%);
+  }
+  .bg-gradient-warm {
+    background-image:
+      linear-gradient(135deg, hsl(var(--grad-2)) 0%, hsl(var(--grad-4)) 100%);
+  }
+  .bg-mesh {
+    background-image:
+      radial-gradient(800px 420px at 0% 0%, hsl(var(--primary) / 0.07), transparent 62%),
+      radial-gradient(800px 420px at 100% 0%, hsl(var(--grad-3) / 0.045), transparent 62%);
+  }
+
+  /* Gradient border (1px) — wraps an inner card */
+  .gradient-border {
+    position: relative;
+    border-radius: var(--radius);
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.38), hsl(var(--border-strong) / 0.4));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background-image: linear-gradient(120deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-warm {
+    background-image: linear-gradient(120deg, hsl(var(--grad-2)) 0%, hsl(var(--grad-4)) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+
+  /* Typography */
+  .font-mono-tight {
+    font-family: var(--font-jetbrains-mono), ui-monospace, "JetBrains Mono", "Fira Code", Menlo, monospace;
+    letter-spacing: -0.01em;
+  }
+  .heading-brutal {
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+  .heading-display {
+    letter-spacing: -0.035em;
+    font-weight: 750;
+    line-height: 1;
+  }
+  .text-citation {
+    font-family: var(--font-jetbrains-mono), ui-monospace, "JetBrains Mono", Menlo, monospace;
+    font-size: 0.7rem;
+    color: hsl(var(--primary));
+    letter-spacing: 0;
+  }
+  .eyebrow {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .terminal-line {
+    font-family: var(--font-jetbrains-mono), ui-monospace, "JetBrains Mono", Menlo, monospace;
+    color: #4ade80;
+    font-size: 0.8rem;
+  }
+  .terminal-prompt::before {
+    content: "> ";
+    color: hsl(var(--primary));
+  }
+
+  /* Discipline accents (left bar) */
+  .border-accent-law { border-left: 2px solid hsl(var(--accent-law)); }
+  .border-accent-stem { border-left: 2px solid hsl(var(--accent-stem)); }
+  .border-accent-medicine { border-left: 2px solid hsl(var(--accent-medicine)); }
+  .border-accent-business { border-left: 2px solid hsl(var(--accent-business)); }
+  .border-accent-humanities { border-left: 2px solid hsl(var(--accent-humanities)); }
+  .border-accent-health { border-left: 2px solid hsl(var(--accent-health)); }
+  .border-accent-cs { border-left: 2px solid hsl(var(--accent-cs)); }
+  .border-accent-other { border-left: 2px solid hsl(var(--accent-other)); }
+
+  .bg-stem-grid {
+    background-image:
+      radial-gradient(circle, hsl(var(--grad-3) / 0.10) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .hover-lift {
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Animated grid for hero */
+  .hero-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.28) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.28) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+
+  /* Aurora blob for hero backgrounds */
+  .aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Shimmer */
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--primary) / 0.18) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+/* === Animations === */
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fill-border {
+  from { border-color: hsl(var(--border)); }
+  to { border-color: hsl(var(--primary)); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.05); }
+}
+
+@keyframes float-slower {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 20px) scale(0.95); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.45); }
+  50% { box-shadow: 0 0 0 14px hsl(var(--primary) / 0); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -39,5 +40,24 @@ describe("demo data", () => {
     );
     const page = await ResultsPage({ params: Promise.resolve({ sessionId: "demo-1" }) });
     expect(renderToStaticMarkup(page)).toContain("Demo Session");
+  });
+});
+
+describe("pricing", () => {
+  it("lists nothing that doesn't work, hides Pro and can't sell Student yet", async () => {
+    const { default: LandingPage } = await import("@/app/page");
+    const html = renderToStaticMarkup(LandingPage());
+    expect(html).not.toMatch(
+      /flashcard|anki|bulk upload|priority processing|watermark|found online|voice-to-cram|subject (dashboard|library)|unlimited|uploads a week|semester price|\/semester|trial/i
+    );
+    expect(html).not.toMatch(/>Pro<|\$18/);
+    expect(html).toMatch(/<button[^>]*disabled[^>]*>Not on sale yet/);
+  });
+
+  it("the dashboard banner doesn't offer an upgrade that fails", async () => {
+    const { UpgradeBanner } = await import("@/components/dashboard/upgrade-banner");
+    const html = renderToStaticMarkup(createElement(UpgradeBanner));
+    expect(html).toContain("coming soon");
+    expect(html).not.toMatch(/Upgrade|Unlimited/);
   });
 });

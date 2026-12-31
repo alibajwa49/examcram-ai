@@ -27,13 +27,12 @@ const hasClerk =
 export const metadata: Metadata = {
   title: "ExamCram AI - Source-cited study packs for exams",
   description:
-    "Upload course material and create a source-cited study pack with practice questions, flashcards, mind maps, and a Night Before review guide.",
+    "Upload course material and create a source-cited study pack with practice questions and a mind map.",
   keywords: [
     "exam prep",
     "study app",
     "AI study guide",
     "university notes",
-    "flashcards",
     "practice questions",
     "lecture notes",
   ],

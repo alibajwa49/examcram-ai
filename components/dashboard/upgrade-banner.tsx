@@ -1,29 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { X, Sparkles, Check } from "lucide-react";
 
-interface UpgradeBannerProps {
-  onUpgrade?: () => void;
-}
-
 const perks = [
-  "Unlimited uploads",
   "15 practice questions",
-  "Night Before mode",
-  "PDF export",
-  "Shareable links",
+  "Night Before review sheet",
+  "PDF export of saved study packs",
+  "Share links for saved study packs",
 ];
 
-export function UpgradeBanner({ onUpgrade }: UpgradeBannerProps) {
+export function UpgradeBanner() {
   const [dismissed, setDismissed] = useState(false);
   if (dismissed) return null;
-
-  const handle = () => {
-    if (onUpgrade) return onUpgrade();
-    window.location.href = "/api/checkout?plan=student";
-  };
 
   return (
     <div className="relative overflow-hidden rounded-2xl gradient-border">
@@ -41,7 +30,7 @@ export function UpgradeBanner({ onUpgrade }: UpgradeBannerProps) {
           </div>
           <div className="flex-1">
             <h3 className="text-lg font-bold tracking-tight">
-              Unlock the full study pack experience
+              The Student plan is coming soon
             </h3>
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
               {perks.map((p) => (
@@ -52,9 +41,6 @@ export function UpgradeBanner({ onUpgrade }: UpgradeBannerProps) {
               ))}
             </ul>
           </div>
-          <Button onClick={handle} variant="gradient" className="flex-shrink-0">
-            Upgrade — $8/mo
-          </Button>
         </div>
       </div>
     </div>

@@ -263,8 +263,7 @@ export default function UploadPage() {
           <div className="text-center max-w-xl mx-auto mb-8">
             <p className="text-muted-foreground leading-relaxed">
               We&apos;ll detect your discipline, strip the filler, and add citations
-              so you can check the source. Then build practice questions, flashcards and a
-              cheat sheet.
+              so you can check the source. Then build practice questions and a mind map.
             </p>
           </div>
           <UploadZone onSubmit={handleSubmit} isProcessing={false} />

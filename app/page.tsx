@@ -47,19 +47,19 @@ const features = [
     icon: GraduationCap,
     title: "Practice questions",
     description:
-      "AI-generated exam-style questions, plus related material found on MIT OCW, Reddit and StudyLib.",
+      "AI-generated exam-style questions with full solutions and the mistakes to avoid.",
   },
   {
     icon: Moon,
     title: "Night Before mode",
     description:
-      "One-click subject consolidation. Your entire semester into a single cram sheet.",
+      "Turns your saved lectures into one review sheet. Best with one or two lectures at a time. Part of the Student plan, coming soon.",
   },
   {
     icon: Layers,
-    title: "Smart flashcards",
+    title: "Mind maps",
     description:
-      "Spaced repetition built in. Export to Anki in one click. Memorise without burning out.",
+      "See how the topics in a new upload connect, on one page.",
   },
   {
     icon: Eye,
@@ -98,53 +98,36 @@ const disciplines = [
   "Education",
 ];
 
+// List only what works today. Before adding a line, check the feature is built,
+// connected to the UI, and limited to the plan it is listed under.
 const pricing = [
   {
     name: "Free",
     price: "$0",
     period: "/forever",
     features: [
-      "3 uploads/week",
-      "Full breakdown + citations",
-      "5 practice questions",
-      "Mind maps",
+      "Lectures, slides, recordings and YouTube links",
+      "Study guide with citations",
+      "5 practice questions per lecture",
+      "Mind map for each new upload",
+      "Read-aloud and image export",
+      "History of your study packs",
       "Burner mode",
     ],
-    cta: "Start free",
-    popular: false,
+    available: true,
   },
   {
     name: "Student",
     price: "$8",
     period: "/month",
-    altPrice: "$59/semester",
     features: [
-      "Unlimited uploads",
-      "15 practice questions",
-      "Night Before mode",
-      "Exam material found online",
-      "Subject dashboard & history",
-      "PDF/PNG export",
-      "Voice-to-Cram",
-      "Anki export",
+      "Everything in Free",
+      "15 practice questions per lecture",
+      "Night Before review sheet",
+      "PDF export of saved study packs",
+      "Share links for saved study packs",
     ],
-    cta: "Start trial",
-    popular: true,
-  },
-  {
-    name: "Pro",
-    price: "$18",
-    period: "/month",
-    altPrice: "$99/semester",
-    features: [
-      "Everything in Student",
-      "Shareable output links",
-      "Bulk upload (10 PDFs)",
-      "Priority processing queue",
-      "No watermark on exports",
-    ],
-    cta: "Go Pro",
-    popular: false,
+    available: false,
   },
 ];
 
@@ -203,8 +186,7 @@ export default function LandingPage() {
               <p className="mt-7 text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed">
                 Upload lectures, slides, readings, recordings or a YouTube link.
                 ExamCram turns them into a clean study pack with citations,
-                answer scaffolds, practice questions, flashcards and a final-night
-                summary.
+                answer scaffolds, practice questions and a mind map.
               </p>
 
               <div className="mt-9 flex flex-col sm:flex-row items-start gap-3">
@@ -221,7 +203,7 @@ export default function LandingPage() {
                 </Link>
               </div>
               <p className="mt-4 text-xs text-muted-foreground">
-                Free for 3 uploads a week. No credit card required.
+                Free to use. No credit card required.
               </p>
             </div>
             <HeroPreview />
@@ -310,7 +292,7 @@ export default function LandingPage() {
                 step: "03",
                 icon: PanelTop,
                 title: "Study from one place",
-                desc: "Review the pack, generate practice, export flashcards or create a final-night summary.",
+                desc: "Review the pack, generate practice questions, or explore the mind map.",
               },
             ].map((item, i) => {
               const Icon = item.icon;
@@ -346,36 +328,23 @@ export default function LandingPage() {
               Pricing
             </Badge>
             <h2 className="heading-display text-4xl sm:text-5xl">
-              Start free. Upgrade when it becomes part of your routine.
+              Start free. More for regular study is coming.
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              Keep the free plan for occasional uploads, or unlock unlimited
-              revision tools during semester.
+              Everything on the free plan works today. The Student plan isn&apos;t
+              on sale yet.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
             {pricing.map((tier) => (
-              <div
-                key={tier.name}
-                className={
-                  tier.popular
-                    ? "relative gradient-border rounded-lg"
-                    : "relative"
-                }
-              >
-                <Card
-                  className={
-                    tier.popular
-                      ? "relative overflow-hidden border-transparent bg-card"
-                      : "relative overflow-hidden hover-lift"
-                  }
-                >
-                  {tier.popular && (
+              <div key={tier.name} className="relative">
+                <Card className="relative overflow-hidden h-full">
+                  {!tier.available && (
                     <div className="absolute top-0 left-0 right-0 bg-secondary text-foreground text-[10px] font-semibold uppercase tracking-[0.2em] text-center py-1.5">
-                      For regular study
+                      Coming soon
                     </div>
                   )}
-                  <CardContent className={`p-7 space-y-6 ${tier.popular ? "pt-12" : ""}`}>
+                  <CardContent className={`p-7 space-y-6 ${tier.available ? "" : "pt-12"}`}>
                     <div>
                       <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                         {tier.name}
@@ -386,11 +355,6 @@ export default function LandingPage() {
                         </span>
                         <span className="text-muted-foreground text-sm">{tier.period}</span>
                       </div>
-                      {tier.altPrice && (
-                        <p className="text-xs text-muted-foreground mt-2">
-                          or {tier.altPrice}
-                        </p>
-                      )}
                     </div>
                     <ul className="space-y-2.5">
                       {tier.features.map((f) => (
@@ -408,14 +372,15 @@ export default function LandingPage() {
                         </li>
                       ))}
                     </ul>
-                    <Link href="/dashboard/upload" className="block">
-                      <Button
-                        variant={tier.popular ? "default" : "outline"}
-                        className="w-full"
-                      >
-                        {tier.cta}
+                    {tier.available ? (
+                      <Link href="/dashboard/upload" className="block">
+                        <Button className="w-full">Start free</Button>
+                      </Link>
+                    ) : (
+                      <Button variant="outline" className="w-full" disabled>
+                        Not on sale yet
                       </Button>
-                    </Link>
+                    )}
                   </CardContent>
                 </Card>
               </div>
@@ -432,8 +397,8 @@ export default function LandingPage() {
                 Make a study pack from your next lecture.
               </h2>
               <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-                Start with one upload. If it helps, keep building a subject
-                library throughout the semester.
+                Start with one upload. If it helps, keep all your study
+                packs in one place.
               </p>
               <div className="pt-2">
                 <Link href="/dashboard/upload">
@@ -498,7 +463,7 @@ function HeroPreview() {
             {[
               { label: "Concepts", v: 92 },
               { label: "Practice", v: 76 },
-              { label: "Flashcards", v: 68 },
+              { label: "Traps", v: 68 },
             ].map((m) => (
               <div key={m.label} className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">

@@ -31,14 +31,13 @@ export function ExportToolbar({
   const [imgBusy, setImgBusy] = useState(false);
   const [linkBusy, setLinkBusy] = useState(false);
 
+  // The Student plan isn't on sale yet, so locked buttons are switched off
+  // rather than sending people to a checkout that doesn't work.
   const canExportPdf = plan !== "free";
   const canShare = plan !== "free";
 
   const handlePdf = async () => {
-    if (!canExportPdf) {
-      window.location.href = "/api/checkout?plan=student";
-      return;
-    }
+    if (!canExportPdf) return;
     setPdfBusy(true);
     try {
       await exportAsPDF(breakdown);
@@ -59,11 +58,7 @@ export function ExportToolbar({
   };
 
   const handleLink = async () => {
-    if (!sessionId) return;
-    if (!canShare) {
-      window.location.href = "/api/checkout?plan=student";
-      return;
-    }
+    if (!sessionId || !canShare) return;
     setLinkBusy(true);
     try {
       const res = await fetch("/api/share", {
@@ -104,9 +99,8 @@ export function ExportToolbar({
         size="sm"
         variant="outline"
         onClick={handlePdf}
-        disabled={pdfBusy}
+        disabled={!canExportPdf || pdfBusy}
         className="gap-1.5"
-        title={canExportPdf ? undefined : "Available on Student plan"}
       >
         {pdfBusy ? (
           <Loader2 className="w-4 h-4 animate-spin" />
@@ -115,15 +109,15 @@ export function ExportToolbar({
         ) : (
           <Lock className="w-4 h-4" />
         )}
-        PDF
+        {canExportPdf ? "PDF" : "PDF (coming soon)"}
       </Button>
       <Button
         size="sm"
         variant={canShare ? "gradient" : "outline"}
         onClick={handleLink}
-        disabled={!sessionId || linkBusy}
+        disabled={!canShare || !sessionId || linkBusy}
         className="gap-1.5"
-        title={canShare ? "Copy a shareable link" : "Available on Student plan"}
+        title={canShare ? "Copy a shareable link" : undefined}
       >
         {linkBusy ? (
           <Loader2 className="w-4 h-4 animate-spin" />
@@ -134,7 +128,7 @@ export function ExportToolbar({
         ) : (
           <Lock className="w-4 h-4" />
         )}
-        {copied ? "Copied" : "Share"}
+        {!canShare ? "Share (coming soon)" : copied ? "Copied" : "Share"}
       </Button>
     </div>
   );
